@@ -58,6 +58,12 @@ function encodePath(path) {
   return String(path).split("/").map(encodeURIComponent).join("/");
 }
 
+/** Return a safe href for both local files and external links. */
+function guideHref(path) {
+  const value = String(path);
+  return /^https?:\/\//i.test(value) ? value : encodePath(value);
+}
+
 /** Map an availability value to its badge CSS class. */
 function availabilityClass(value) {
   switch (value) {
@@ -255,7 +261,7 @@ function render() {
           <div class="card-image">
             <img src="${cover}" alt="${escapeHtml(s.name)}" loading="lazy"
                  onerror="this.onerror=null;this.src='${PLACEHOLDER_IMG}'" />
-            ${s.availability === "Coming Soon" ? '<span class="coming-soon-dot" title="\u05d1\u05e7\u05e8\u05d5\u05d1"></span>' : ""}
+            ${["Coming Soon", "Not Available"].includes(s.availability) ? '<span class="coming-soon-dot" title="\u05dc\u05d0 \u05d6\u05de\u05d9\u05df \u05db\u05e8\u05d2\u05e2"></span>' : ""}
           </div>
           <div class="card-body">
             <h2 class="card-name">${escapeHtml(s.name)}</h2>
@@ -308,7 +314,7 @@ function renderManuals() {
 
   el.grid.innerHTML = items
     .map((it) => `
-        <a class="card doc-card" href="${encodePath(it.path)}" target="_blank" rel="noopener"
+        <a class="card doc-card" href="${guideHref(it.path)}" target="_blank" rel="noopener"
            aria-label="Open ${escapeHtml(it.label)}">
           <div class="doc-icon">📄</div>
           <div class="card-body">
@@ -424,8 +430,10 @@ function openModal(index) {
   // PDF manuals → link list
   const manuals = (s.manuals || [])
     .map((path) => {
-      const fileName = path.split("/").pop();
-      return `<li><a href="${encodePath(path)}" target="_blank" rel="noopener">📄 ${escapeHtml(
+      const fileName = /^https?:\/\//i.test(path)
+        ? "מדריך גידול חיפושיות למתחילים"
+        : path.split("/").pop();
+      return `<li><a href="${guideHref(path)}" target="_blank" rel="noopener">📄 ${escapeHtml(
         fileName
       )}</a></li>`;
     })

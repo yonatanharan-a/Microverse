@@ -1,4 +1,4 @@
-{
+﻿{
     "globalManuals":  [
                           {
                               "label":  "מדריך לטרריום שתול לפרוקי רגליים הדורשים לחות",
@@ -7,6 +7,10 @@
                           {
                               "label":  "מדריך גידול רבי רגל",
                               "path":  "manuals/millipedes.pdf"
+                          },
+                          {
+                              "label":  "מדריך גידול חיפושיות למתחילים",
+                              "path":  "https://www.snakes.co.il/invertebrate/mollusks-worms-insects/beetle-keeping-for-beginners/"
                           }
                       ],
     "globalYoutube":  [
@@ -111,7 +115,7 @@
                     {
                         "name":  "Brachydesmus nevoi",
                         "category":  "Millipedes",
-                        "availability":  "Available",
+                        "availability":  "Not Available",
                         "difficulty":  "Beginner",
                         "description":  "מין מקומי קטן ויפה. צבע כתום שלא ניתן לפספס. אורך הבוגרים 6-8 מ\"מ. פעילים יחסית וניתן לראות אותם מסתובבים",
                         "care":  "מצע אורגני מבוסס עלים רקובים ועץ רקוב בתוספת כבול. לא להשתמש בקוקוס! עומק המצע צריך להיות פי 2 מגודל פרט בוגר, עדיף יותר. לוודא שהמצע לח אבל לא רטוב.",
@@ -449,13 +453,33 @@
                         "notes":  ""
                     },
                     {
+                        "name":  "Neanuridae sp. \"Santa Claus\"",
+                        "category":  "Springtails and Slime",
+                        "availability":  "Not Available",
+                        "difficulty":  "Intermediate",
+                        "description":  "ספרינגטיילס מיוחדים עם צבע אדום לבן המזכיר את סנטה קלאוס. ניזונים מפטרירית ומתאימים למושבות מיוחדות.",
+                        "care":  "גדלו על מצע אורגני לח עם אוורור מתאים וקיום אזורי מסתור. האכלו בפטריות או בתזונת פטרירית ייעודית.",
+                        "images":  [
+                                       "images/springtails and slime/Neanuridae sp. Santa Claus Springtails/IMG_1165.jpeg",
+                                       "images/springtails and slime/Neanuridae sp. Santa Claus Springtails/IMG_1169.jpeg"
+                                   ],
+                        "youtube":  [
+
+                                    ],
+                        "manuals":  [
+
+                                    ],
+                        "notes":  ""
+                    },
+                    {
                         "name":  "Rambutanura sp Thai Red Spiky",
                         "category":  "Springtails and Slime",
-                        "availability":  "Coming Soon",
+                        "availability":  "Not Available",
                         "difficulty":  "Intermediate",
                         "description":  "מין גדול ומרשים, פעיל מאוד ומייצר הרבה עניין. ניזון מפטרירית בלבד.",
                         "care":  "שמור על סביבה לחה ומאוזנת עם מצע אורגני מתאים. יש להקפיד על גישה למקורות פטרירית וקיום אזור מסתור נוח.",
                         "images":  [
+                                       "images/springtails and slime/Rambutanura sp Thai Red Spiky/IMG_9387.jpeg",
                                        "images/springtails and slime/Rambutanura sp Thai Red Spiky/IMG_7833.jpeg",
                                        "images/springtails and slime/Rambutanura sp Thai Red Spiky/IMG_8129.jpeg",
                                        "images/springtails and slime/Rambutanura sp Thai Red Spiky/IMG_8420.jpeg",
@@ -472,7 +496,7 @@
                     {
                         "name":  "Mystery Rhino",
                         "category":  "Beetles",
-                        "availability":  "Coming Soon",
+                        "availability":  "Not Available",
                         "difficulty":  "Beginner",
                         "description":  "חיפושית קרנף מסתורית שתיחשף בקרוב. פרויקט גידול עתידי – פרטים נוספים יעודכנו בהמשך.",
                         "care":  "דורשת מצע עמוק ומועשר לזחלים, לחות מתאימה וטמפרטורות יציבות. הנחיות טיפול מפורטות יתווספו בהמשך.",
@@ -483,25 +507,46 @@
 
                                     ],
                         "manuals":  [
-
+                                       "https://www.snakes.co.il/invertebrate/mollusks-worms-insects/beetle-keeping-for-beginners/"
                                     ],
                         "notes":  ""
                     },
                     {
-                        "name":  "Mystery Flower",
+                        "name":  "Mecynorhina torquata ugandensis",
                         "category":  "Beetles",
-                        "availability":  "Coming Soon",
+                        "availability":  "Not Available",
                         "difficulty":  "Beginner",
-                        "description":  "חיפושית פרחים מסתורית שתיחשף בקרוב. פרויקט גידול עתידי – פרטים נוספים יעודכנו בהמשך.",
-                        "care":  "הזחלים גדלים במצע \u0027פלייק סויל\u0027 מועשר, הבוגרים ניזונים מג\u0027לי ופירות. הנחיות טיפול מפורטות יתווספו בהמשך.",
+                        "description":  "חיפושית פרחים ענקית ותצוגתית מתת-מין ugandensis. הזחלים מצריכים מצע עשיר ומעמיק, והבוגרים ניזונים מפירות וממזון חיפושיות מתאים.",
+                        "care":  "הזחלים גדלים במצע עשיר ועמוק, בעיקר בפלייק סויל עם רקבון וכריה. הבוגרים מתאימים לכלי מאוורר עם לחות בינונית והאכלתם בג'לי, פירות ובמזון חיפושיות.",
                         "images":  [
-                                       "images/beetles/IMG_7600.jpeg"
+                                       "beetles/MTU/IMG_0372.jpeg",
+                                       "images/beetles/IMG_7600.jpeg",
+                                       "beetles/MTU/IMG_0694.jpeg",
+                                       "beetles/MTU/IMG_0807.jpeg"
                                    ],
                         "youtube":  [
 
                                     ],
                         "manuals":  [
+                                       "https://www.snakes.co.il/invertebrate/mollusks-worms-insects/beetle-keeping-for-beginners/"
+                                    ],
+                        "notes":  ""
+                    },
+                    {
+                        "name":  "Mystery Stag Beetle Larva",
+                        "category":  "Beetles",
+                        "availability":  "Not Available",
+                        "difficulty":  "Intermediate",
+                        "description":  "חיפושית אייל מסתורית שתיחשף בקרוב. פרויקט גידול עתידי – פרטים נוספים יעודכנו בהמשך.",
+                        "care":  "דורשת מצע עמוק ומועשר לזחלים, לחות מתאימה וטמפרטורות יציבות. הנחיות טיפול מפורטות יתווספו בהמשך.",
+                        "images":  [
+                                       "beetles/mystery stag/IMG_1122.jpeg"
+                                   ],
+                        "youtube":  [
 
+                                    ],
+                        "manuals":  [
+                                       "https://www.snakes.co.il/invertebrate/mollusks-worms-insects/beetle-keeping-for-beginners/"
                                     ],
                         "notes":  ""
                     },
@@ -543,6 +588,25 @@
 
                                     ],
                         "notes":  ""
+                    },
+                    {
+                        "name":  "Grammostola pulchripes",
+                        "category":  "Tarantulas",
+                        "availability":  "Available",
+                        "difficulty":  "Beginner",
+                        "description":  "טרנטולת חולות צ'ילה הארגנטינאית – מין קרקעי גדול, שקט ועמיד יחסית. זמינות כרגע: צעירים (Slings).",
+                        "care":  "מכל קרקעי מאוורר עם שכבת מצע עמוקה מספיק לחפירה, מחבוא ומים תמידיים בקערה קטנה. לשמור לחות נמוכה-בינונית ולהימנע מהרטבה מוגזמת.",
+                        "images":  [
+                                       "images/tarantulas/Grammostola pulchripes/IMG_0995.jpeg",
+                                       "images/tarantulas/Grammostola pulchripes/IMG_5495.jpeg"
+                                   ],
+                        "youtube":  [
+
+                                    ],
+                        "manuals":  [
+
+                                    ],
+                        "notes":  "צעירים זמינים"
                     },
                     {
                         "name":  "Anoectochilus roxburghii variegated",
@@ -850,6 +914,25 @@
                         "care":  "השתמשו כמצע עמוק ולח למינים המעדיפים מצע דל יותר. שמרו על לחות יציבה ואוורור טוב.",
                         "images":  [
 
+                                   ],
+                        "youtube":  [
+
+                                    ],
+                        "manuals":  [
+
+                                    ],
+                        "notes":  ""
+                    },
+                    {
+                        "name":  "Cubaris sp. \"Cherry Blossom\"",
+                        "category":  "Isopods",
+                        "availability":  "Not Available",
+                        "difficulty":  "Intermediate",
+                        "description":  "איזופוד קובאריס בצבעים ורודים ולבנים המזכיר פריחת דובדבן. לרוב מיני קובאריס לא אוכלים צמחים חיים ולכן ניתן ומומלץ לשלב אותם בטרריומים עם צמחייה.",
+                        "care":  "חשוב להקפיד על גרדיינט לחות, צד אחד של הכלי יותר לח מהצד השני וככה לאפשר להם איפה להתמקם. לדאוג למחבואים/קליפות עצים שהעם יכול להתחבא. מצע אורגני עשיר, לפחות 5 ס\"מ עומק. לספק מקור סידן. תזונה מגוונת.",
+                        "images":  [
+                                       "images/isopods/Cubaris sp. Cherry blossom/IMG_1077.jpeg",
+                                       "images/isopods/Cubaris sp. Cherry blossom/IMG_1084.jpeg"
                                    ],
                         "youtube":  [
 
