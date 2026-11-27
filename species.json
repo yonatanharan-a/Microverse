@@ -101,6 +101,7 @@
                         "description":  "מין טרופי עם פס מיוחד, אורך הבוגרים כ3 סמ והם זוהרים באור אולטרה סגול",
                         "care":  "מצע אורגני מבוסס עלים רקובים ועץ רקוב בתוספת כבול. לא להשתמש בקוקוס! עומק המצע צריך להיות פי 2 מגודל פרט בוגר, עדיף יותר. לוודא שהמצע לח אבל לא רטוב.",
                         "images":  [
+                                       "images/millipedes/spirobolellus immigrans/IMG_1223.jpeg",
                                        "images/millipedes/spirobolellus immigrans/IMG_1711.jpeg",
                                        "images/millipedes/spirobolellus immigrans/IMG_1094.jpeg"
                                    ],
@@ -931,8 +932,49 @@
                         "description":  "איזופוד קובאריס בצבעים ורודים ולבנים המזכיר פריחת דובדבן. לרוב מיני קובאריס לא אוכלים צמחים חיים ולכן ניתן ומומלץ לשלב אותם בטרריומים עם צמחייה.",
                         "care":  "חשוב להקפיד על גרדיינט לחות, צד אחד של הכלי יותר לח מהצד השני וככה לאפשר להם איפה להתמקם. לדאוג למחבואים/קליפות עצים שהעם יכול להתחבא. מצע אורגני עשיר, לפחות 5 ס\"מ עומק. לספק מקור סידן. תזונה מגוונת.",
                         "images":  [
+                                       "images/isopods/Cubaris sp. Cherry blossom/IMG_1225.jpeg",
                                        "images/isopods/Cubaris sp. Cherry blossom/IMG_1077.jpeg",
                                        "images/isopods/Cubaris sp. Cherry blossom/IMG_1084.jpeg"
+                                   ],
+                        "youtube":  [
+
+                                    ],
+                        "manuals":  [
+
+                                    ],
+                        "notes":  ""
+                    },
+                    {
+                        "name":  "Perisphaerus punctatus",
+                        "category":  "Cockroaches",
+                        "availability":  "Not Available",
+                        "difficulty":  "Intermediate",
+                        "description":  "תיקן גלגל מסתורי ומרשים עם גוף כהה ומבריק. פרטים נוספים על המין יתווספו בהמשך.",
+                        "care":  "כלי מאוורר עם מסתורים, גרדיינט לחות ומצע אורגני עשיר. לספק מזון מגוון ולשמור על אזור לח לצד אזור יבש יותר.",
+                        "images":  [
+                                       "images/cockroaches/perisphaerus punctatus/IMG_1200.jpeg",
+                                       "images/cockroaches/perisphaerus punctatus/IMG_1203.jpeg"
+                                   ],
+                        "youtube":  [
+
+                                    ],
+                        "manuals":  [
+
+                                    ],
+                        "notes":  ""
+                    },
+                    {
+                        "name":  "Cubaris sp. \"Daxin\"",
+                        "category":  "Isopods",
+                        "availability":  "Not Available",
+                        "difficulty":  "Intermediate",
+                        "description":  "מין קובאריס יוצא דופן בצבעי אדום, כתום ולבן. לרוב מיני קובאריס לא אוכלים צמחים חיים ולכן ניתן ומומלץ לשלב אותם בטרריומים עם צמחייה.",
+                        "care":  "חשוב להקפיד על גרדיינט לחות, צד אחד של הכלי לח יותר מהצד השני. לספק מצע אורגני עשיר, עומק של לפחות 5 ס\"מ, מחבואים ומקור סידן. תזונה מגוונת.",
+                        "images":  [
+                                       "images/isopods/Cubaris sp. daxin/IMG_1208.jpeg",
+                                       "images/isopods/Cubaris sp. daxin/IMG_1205.jpeg",
+                                       "images/isopods/Cubaris sp. daxin/IMG_1211.jpeg",
+                                       "images/isopods/Cubaris sp. daxin/IMG_1214.jpeg"
                                    ],
                         "youtube":  [
 
