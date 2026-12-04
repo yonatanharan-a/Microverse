@@ -207,6 +207,7 @@ img { max-width: 100%; display: block; }
   aspect-ratio: 4 / 3;
   background: var(--surface-2);
   overflow: hidden;
+  position: relative;
 }
 .card-image img {
   width: 100%;
@@ -230,6 +231,19 @@ img { max-width: 100%; display: block; }
 }
 
 .card-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto; }
+
+/* Orange marker for entries not marked in the normal state */
+.status-dot {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.55rem;
+  width: 11px;
+  height: 11px;
+  background: #f97316;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  pointer-events: none;
+}
 
 /* ---------- Badges ---------- */
 .badge {
