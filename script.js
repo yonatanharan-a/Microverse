@@ -21,8 +21,7 @@ let searchTerm = "";        // current search text (lowercased)
 /* Special tabs that show aggregated content instead of a category.
    Their keys are used as `activeCategory` values. */
 const SPECIAL_TABS = [
-  { key: "__manuals__", label: "📄 Manuals" },
-  { key: "__videos__", label: "🎬 Videos" },
+  { key: "__resources__", label: "📄🎬 Guides & Videos" },
 ];
 
 /* Element references (grabbed once on load) */
@@ -220,9 +219,8 @@ function getFilteredSpecies() {
 
 /** Draw the card grid based on current filters. */
 function render() {
-  // Special aggregated views take over the grid.
-  if (activeCategory === "__manuals__") return renderManuals();
-  if (activeCategory === "__videos__") return renderVideos();
+  // The combined resources view takes over the grid.
+  if (activeCategory === "__resources__") return renderResources();
 
   el.grid.className = "species-grid";
   const list = getFilteredSpecies();
@@ -267,96 +265,74 @@ function render() {
     .join("");
 }
 
-/** Aggregated "Manuals" view: every PDF across all species. */
-function renderManuals() {
+/** Aggregated guides and videos view. */
+function renderResources() {
   el.grid.className = "species-grid";
 
-  const globalItems = globalManuals.map((m) => ({
-    label: m.label || m.path.split("/").pop(),
-    species: "כללי",
-    path: m.path,
-  }));
+  const seenManualPaths = new Set(globalManuals.map((m) => m.path));
+  const manualCards = globalManuals.map((m) => `
+    <a class="card doc-card" href="${guideHref(m.path)}" target="_blank" rel="noopener"
+       aria-label="Open ${escapeHtml(m.label || m.path.split("/").pop())}">
+      <div class="doc-icon">📄</div>
+      <div class="card-body">
+        <h2 class="card-name">${escapeHtml(m.label || m.path.split("/").pop())}</h2>
+        <p class="card-desc">כללי</p>
+      </div>
+    </a>`);
 
-  // Deduplicate species manuals by path — keep first occurrence
-  const seenPaths = new Set(globalItems.map((m) => m.path));
-  const speciesItems = allSpecies
-    .filter((s) => !searchTerm || s.name.toLowerCase().includes(searchTerm))
-    .flatMap((s) => (s.manuals || []).map((path) => ({
-      label: path.split("/").pop(),
-      species: s.name,
-      path,
-    })))
-    .filter((it) => {
-      if (seenPaths.has(it.path)) return false;
-      seenPaths.add(it.path);
-      return true;
-    });
-
-  const items = [...globalItems, ...speciesItems];
-
-  el.resultCount.textContent = `${items.length} manual${items.length === 1 ? "" : "s"}`;
-  el.emptyState.hidden = items.length !== 0;
-  el.emptyState.textContent = "No manuals yet.";
-
-  el.grid.innerHTML = items
-    .map((it) => `
-        <a class="card doc-card" href="${guideHref(it.path)}" target="_blank" rel="noopener"
-           aria-label="Open ${escapeHtml(it.label)}">
+  allSpecies.forEach((s) => {
+    (s.manuals || []).forEach((path) => {
+      if (seenManualPaths.has(path)) return;
+      seenManualPaths.add(path);
+      manualCards.push(`
+        <a class="card doc-card" href="${guideHref(path)}" target="_blank" rel="noopener"
+           aria-label="Open ${escapeHtml(path.split("/").pop())}">
           <div class="doc-icon">📄</div>
           <div class="card-body">
-            <h2 class="card-name">${escapeHtml(it.label)}</h2>
-            <p class="card-desc">${escapeHtml(it.species)}</p>
+            <h2 class="card-name">${escapeHtml(path.split("/").pop())}</h2>
+            <p class="card-desc">${escapeHtml(s.name)}</p>
           </div>
-        </a>`)
-    .join("");
-}
-
-/** Aggregated "Videos" view: every YouTube video across all species. */
-function renderVideos() {
-  el.grid.className = "species-grid";
-
-  // Global videos (with custom labels) come first
-  const seen = new Set();
-  const globalItems = globalYoutube
-    .map((v) => ({ label: v.label, species: "", id: youTubeId(v.url) }))
-    .filter((v) => v.id && !seen.has(v.id) && seen.add(v.id));
-
-  // Deduplicate by video ID — keep first occurrence (first species that listed it)
-  const speciesItems = allSpecies
-    .filter((s) => !searchTerm || s.name.toLowerCase().includes(searchTerm))
-    .flatMap((s) =>
-      (s.youtube || [])
-        .map((url) => ({ label: s.name, species: s.name, id: youTubeId(url) }))
-        .filter((v) => v.id)
-    )
-    .filter((v) => {
-      if (seen.has(v.id)) return false;
-      seen.add(v.id);
-      return true;
+        </a>`);
     });
+  });
 
-  const items = [...globalItems, ...speciesItems];
+  const seenVideoIds = new Set();
+  const videoCards = [];
+  globalYoutube.forEach((v) => {
+    const id = youTubeId(v.url);
+    if (!id || seenVideoIds.has(id)) return;
+    seenVideoIds.add(id);
+    videoCards.push({ label: v.label, id });
+  });
+  allSpecies.forEach((s) => {
+    (s.youtube || []).forEach((url) => {
+      const id = youTubeId(url);
+      if (!id || seenVideoIds.has(id)) return;
+      seenVideoIds.add(id);
+      videoCards.push({ label: s.name, id });
+    });
+  });
 
-  el.resultCount.textContent = `${items.length} video${items.length === 1 ? "" : "s"}`;
-  el.emptyState.hidden = items.length !== 0;
-  el.emptyState.textContent = "No videos yet.";
+  const resourceCards = [
+    ...manualCards,
+    ...videoCards.map((v) => `
+      <article class="card media-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube-nocookie.com/embed/${v.id}"
+                  title="${escapeHtml(v.label)}"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="card-body">
+          <h2 class="card-name">${escapeHtml(v.label)}</h2>
+        </div>
+      </article>`),
+  ];
 
-  el.grid.innerHTML = items
-    .map(
-      (it) => `
-        <article class="card media-card">
-          <div class="video-embed">
-            <iframe src="https://www.youtube-nocookie.com/embed/${it.id}"
-                    title="${escapeHtml(it.label)}"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowfullscreen loading="lazy"></iframe>
-          </div>
-          <div class="card-body">
-            <h2 class="card-name">${escapeHtml(it.label)}</h2>
-          </div>
-        </article>`
-    )
-    .join("");
+  el.resultCount.textContent = `${resourceCards.length} resources`;
+  el.emptyState.hidden = resourceCards.length !== 0;
+  el.emptyState.textContent = "No guides or videos yet.";
+  el.grid.innerHTML = resourceCards.join("");
 }
 
 /* ------------------------------------------------------------------ *

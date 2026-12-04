@@ -5,10 +5,6 @@
                               "path":  "manuals/terrarium with inverts.pdf"
                           },
                           {
-                              "label":  "מדריך גידול רבי רגל",
-                              "path":  "manuals/millipedes.pdf"
-                          },
-                          {
                               "label":  "מדריך גידול חיפושיות למתחילים",
                               "path":  "https://www.snakes.co.il/invertebrate/mollusks-worms-insects/beetle-keeping-for-beginners/"
                           }
@@ -51,7 +47,7 @@
 
                                     ],
                         "manuals":  [
-                                       "manuals/millipedes.pdf"
+
                                     ],
                         "notes":  ""
                     },
@@ -70,7 +66,7 @@
 
                                     ],
                         "manuals":  [
-                                       "manuals/millipedes.pdf"
+
                                     ],
                         "notes":  ""
                     },
@@ -956,12 +952,12 @@
                                        "images/cockroaches/perisphaerus punctatus/IMG_1203.jpeg"
                                    ],
                         "youtube":  [
-
+                                       "https://youtu.be/1Q8d649npSg?feature=shared"
                                     ],
                         "manuals":  [
 
                                     ],
-                        "notes":  ""
+                        "notes":  "תנאי הגידול כמעט זהים לתיקן Pseudoglomeris magnifica \"Emerald\"."
                     },
                     {
                         "name":  "Cubaris sp. \"Daxin\"",
