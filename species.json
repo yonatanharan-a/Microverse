@@ -595,7 +595,7 @@
                         "category":  "Tarantulas",
                         "availability":  "Available",
                         "difficulty":  "Beginner",
-                        "description":  "טרנטולת חולות צ'ילה הארגנטינאית – מין קרקעי גדול, שקט ועמיד יחסית. זמינות כרגע: צעירים (Slings).",
+                        "description":  "טרנטולת חולות צ'ילה הארגנטינאית – מין קרקעי גדול, שקט ועמיד יחסית.",
                         "care":  "מכל קרקעי מאוורר עם שכבת מצע עמוקה מספיק לחפירה, מחבוא ומים תמידיים בקערה קטנה. לשמור לחות נמוכה-בינונית ולהימנע מהרטבה מוגזמת.",
                         "images":  [
                                        "images/tarantulas/Grammostola pulchripes/IMG_0995.jpeg",
@@ -607,7 +607,7 @@
                         "manuals":  [
 
                                     ],
-                        "notes":  "צעירים זמינים"
+                        "notes":  ""
                     },
                     {
                         "name":  "Anoectochilus roxburghii variegated",

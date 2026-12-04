@@ -17,7 +17,6 @@ let globalManuals = [];     // top-level manuals not tied to a specific species
 let globalYoutube = [];     // top-level videos not tied to a specific species
 let activeCategory = "All"; // currently selected category tab
 let searchTerm = "";        // current search text (lowercased)
-let availabilityFilter = "All";
 
 /* Special tabs that show aggregated content instead of a category.
    Their keys are used as `activeCategory` values. */
@@ -62,16 +61,6 @@ function encodePath(path) {
 function guideHref(path) {
   const value = String(path);
   return /^https?:\/\//i.test(value) ? value : encodePath(value);
-}
-
-/** Map an availability value to its badge CSS class. */
-function availabilityClass(value) {
-  switch (value) {
-    case "Available": return "badge-available";
-    case "Breeding Project": return "badge-breeding";
-    case "Coming Soon": return "badge-coming";
-    default: return "badge-unavailable"; // "Not Available" and anything else
-  }
 }
 
 /** Extract a YouTube video ID from many common URL formats. */
@@ -220,15 +209,12 @@ function getFilteredSpecies() {
     const matchCategory =
       activeCategory === "All" || s.category === activeCategory;
 
-    const matchAvailability =
-      availabilityFilter === "All" || s.availability === availabilityFilter;
-
     const haystack = [s.name, s.description, s.care, s.notes, s.category]
       .join(" ")
       .toLowerCase();
     const matchSearch = !searchTerm || haystack.includes(searchTerm);
 
-    return matchCategory && matchAvailability && matchSearch;
+    return matchCategory && matchSearch;
   });
 }
 
@@ -261,7 +247,7 @@ function render() {
           <div class="card-image">
             <img src="${cover}" alt="${escapeHtml(s.name)}" loading="lazy"
                  onerror="this.onerror=null;this.src='${PLACEHOLDER_IMG}'" />
-            ${["Coming Soon", "Not Available"].includes(s.availability) ? '<span class="coming-soon-dot" title="\u05dc\u05d0 \u05d6\u05de\u05d9\u05df \u05db\u05e8\u05d2\u05e2"></span>' : ""}
+            ${["Coming Soon", "Not Available"].includes(s.availability) ? '<span class="status-dot" aria-hidden="true"></span>' : ""}
           </div>
           <div class="card-body">
             <h2 class="card-name">${escapeHtml(s.name)}</h2>
@@ -310,7 +296,7 @@ function renderManuals() {
 
   el.resultCount.textContent = `${items.length} manual${items.length === 1 ? "" : "s"}`;
   el.emptyState.hidden = items.length !== 0;
-  el.emptyState.textContent = "No manuals available yet.";
+  el.emptyState.textContent = "No manuals yet.";
 
   el.grid.innerHTML = items
     .map((it) => `
@@ -353,7 +339,7 @@ function renderVideos() {
 
   el.resultCount.textContent = `${items.length} video${items.length === 1 ? "" : "s"}`;
   el.emptyState.hidden = items.length !== 0;
-  el.emptyState.textContent = "No videos available yet.";
+  el.emptyState.textContent = "No videos yet.";
 
   el.grid.innerHTML = items
     .map(
@@ -410,7 +396,7 @@ function openModal(index) {
             : ""
         }
       </div>`
-    : `<div class="card-image"><img src="${getCategoryPlaceholder(s.category)}" alt="No photo available" /></div>`;
+    : `<div class="card-image"><img src="${getCategoryPlaceholder(s.category)}" alt="No photo" /></div>`;
 
   // YouTube videos → responsive embeds
   const videos = (s.youtube || [])

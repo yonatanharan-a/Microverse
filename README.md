@@ -1,12 +1,9 @@
 # 🪲 Microverse
 
-A modern, responsive, static website for showcasing arthropods and terrarium life you
-**breed, sell, or trade**.
-It is **not** an online shop — visitors browse species, view photos, watch videos, read care
-guides, and contact you directly.
+A modern, responsive, static website for showcasing arthropods and terrarium life.
+Visitors browse species, view photos, watch videos, and read care guides.
 
 Built with plain **HTML + CSS + vanilla JavaScript**. No frameworks, no build step, no database.
-Host it for free on GitHub Pages, Netlify, Cloudflare Pages, or any static web host.
 
 > Species **names** are in English; **descriptions, care info, and notes** are written in Hebrew.
 > Hebrew text auto-aligns right thanks to `dir="auto"` in the markup — just write naturally.
@@ -57,7 +54,6 @@ Open `species.json` and add an object to the `"species"` array:
 {
   "name": "Megasoma occidentalis",
   "category": "Beetles",
-  "availability": "Available",
   "difficulty": "Intermediate",
   "description": "Large rhinoceros beetle.",
   "care": "Rear larvae in deep flake soil; feed adults beetle jelly.",
@@ -77,7 +73,6 @@ Open `species.json` and add an object to the `"species"` array:
 |----------------|----------|-----------------------------------------------------------------------|
 | `name`         | ✅       | Scientific name (shown in italics).                                   |
 | `category`     | ✅       | Must match a value in the `"categories"` list.                        |
-| `availability` | ✅       | `"Available"`, `"Breeding Project"`, `"Coming Soon"`, or `"Not Available"`. |
 | `difficulty`   | optional | e.g. `"Beginner"`, `"Intermediate"`, `"Advanced"`.                    |
 | `description`  | optional | Short summary shown on the card and in the detail view.               |
 | `care`         | optional | Longer care information shown in the detail view.                     |
@@ -133,7 +128,6 @@ Edit the `mailto:` link in the footer of `index.html`.
 - Two special tabs — **📄 Manuals** and **🎬 Videos** — that gather every PDF / YouTube
   video across all species into one place (defined by `SPECIAL_TABS` in `script.js`)
 - Live search across names, descriptions, and care notes
-- Availability filter + colored availability badges (incl. a blue **Coming Soon** badge)
 - Responsive card grid (works 20 → 500+ species)
 - Detail modal with image carousel, YouTube embeds, and PDF links
 - English names with Hebrew (RTL) descriptions
